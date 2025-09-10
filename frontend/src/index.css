@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --primary: 213 94% 68%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 213 94% 60%;
+    
+    /* Surfaces */
+    --background: 248 50% 98%;
+    --surface: 0 0% 100%;
+    --surface-hover: 248 50% 96%;
+    --foreground: 215 25% 27%;
+    
+    /* Content */
+    --muted: 215 20% 65%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Status Colors */
+    --success: 142 69% 58%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 215 25% 92%;
+    --input: 0 0% 100%;
+    --input-border: 215 25% 88%;
+    --ring: 213 94% 68%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+    
+    /* Project Tags */
+    --tag-blue: 213 94% 68%;
+    --tag-green: 142 69% 58%;
+    --tag-purple: 262 83% 58%;
+    --tag-orange: 38 92% 50%;
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    
+    --radius: 8px;
+  }
+
+  .dark {
+    /* Brand Colors */
+    --primary: 213 94% 68%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 213 94% 60%;
+    
+    /* Surfaces */
+    --background: 215 28% 7%;
+    --surface: 215 25% 11%;
+    --surface-hover: 215 25% 14%;
+    --foreground: 213 31% 91%;
+    
+    /* Content */
+    --muted: 215 20% 65%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 215 28% 7%;
+    
+    /* Status Colors */
+    --success: 142 69% 58%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 215 25% 18%;
+    --input: 215 25% 11%;
+    --input-border: 215 25% 18%;
+    --ring: 213 94% 68%;
+    --card: 215 25% 11%;
+    --card-foreground: 213 31% 91%;
+    --popover: 215 25% 11%;
+    --popover-foreground: 213 31% 91%;
+    
+    /* Project Tags */
+    --tag-blue: 213 94% 68%;
+    --tag-green: 142 69% 58%;
+    --tag-purple: 262 83% 58%;
+    --tag-orange: 38 92% 50%;
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  /* Task Card Layout - Critical for consistent heights */
+  .task-card {
+    @apply flex flex-col h-full;
+  }
+  
+  .task-card-content {
+    @apply flex-grow flex flex-col;
+  }
+  
+  .task-card-footer {
+    @apply mt-auto pt-4 border-t border-border;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
